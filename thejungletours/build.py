@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Builds the static site into dist/. `python3 build.py --release` refuses placeholders."""
+import json, shutil, sys, html, pathlib
+
+R = pathlib.Path(__file__).parent
+C = json.loads((R / "config.json").read_text())
+OUT = R / "dist"
+
+# slug, short name, full name, state, summary, facts
+PARKS = [
+ ("tadoba", "Tadoba", "Tadoba Andhari Tiger Reserve", "Maharashtra",
+  "Maharashtra's oldest national park and one of the best known places in India to look for tigers.",
+  [("Areas / gates", "Core: Moharli, Kolara, Navegaon, Khutwanda, Pangdi, Zari. Several buffer gates, including Agarzari, Devada and Junona."),
+   ("Weekly closure", "Core gates: Tuesday. Buffer gates: Wednesday."),
+   ("Season", "Core: usually 1 October to 30 June. Some buffer gates run in the monsoon, weather permitting."),
+   ("Getting there", "Nagpur airport, roughly 140 km. Chandrapur is the nearest large railway town."),
+   ("Wildlife", "Tiger, leopard, sloth bear, wild dog, gaur, sambar, marsh crocodile.")]),
+ ("pench", "Pench", "Pench Tiger Reserve", "Madhya Pradesh & Maharashtra",
+  "Teak forest and river country shared by two states, with an easy drive from Nagpur.",
+  [("Areas / gates", "Madhya Pradesh: Turia, Karmajhiri, Jamtara and others. Maharashtra: Sillari, Khursapar, Chorbahuli and others."),
+   ("Weekly closure", "Madhya Pradesh: Wednesday afternoon. Maharashtra: depends on the gate."),
+   ("Season", "Core areas usually 1 October to 30 June."),
+   ("Getting there", "Nagpur airport, roughly 100 km."),
+   ("Wildlife", "Tiger, leopard, wild dog, gaur, chital, and a rich variety of birds.")]),
+ ("kanha", "Kanha", "Kanha Tiger Reserve", "Madhya Pradesh",
+  "Open meadows and tall sal forest, home of the hard-ground barasingha.",
+  [("Areas / zones", "Kanha, Kisli, Mukki and Sarhi, plus buffer areas."),
+   ("Weekly closure", "Wednesday afternoon."),
+   ("Season", "Core zones usually 1 October to 30 June."),
+   ("Getting there", "Jabalpur airport, roughly 160 to 180 km. Nagpur, roughly 270 km."),
+   ("Wildlife", "Tiger, barasingha, leopard, wild dog, gaur, sloth bear.")]),
+ ("bandhavgarh", "Bandhavgarh", "Bandhavgarh Tiger Reserve", "Madhya Pradesh",
+  "Hills, grassland and an old fort, in a reserve well known for its tigers.",
+  [("Areas / zones", "Tala, Magadhi and Khitauli, plus buffer areas."),
+   ("Weekly closure", "Wednesday afternoon."),
+   ("Season", "Core zones usually 1 October to 30 June."),
+   ("Getting there", "Jabalpur airport, roughly 170 to 200 km. Umaria railway station, roughly 35 km."),
+   ("Wildlife", "Tiger, leopard, sloth bear, gaur, sambar, many raptors.")]),
+ ("nagzira", "Nagzira", "Nagzira (Navegaon-Nagzira Tiger Reserve)", "Maharashtra",
+  "A quieter, densely wooded forest for travellers who prefer fewer vehicles.",
+  [("Areas / gates", "Pitezari, Chorkhamara and other gates."),
+   ("Weekly closure", "Depends on the gate. We confirm it for your date."),
+   ("Season", "Usually October to June."),
+   ("Getting there", "Nagpur airport, roughly 120 km. Gondia railway station, roughly 50 km."),
+   ("Wildlife", "Tiger, leopard, gaur, wild dog, sloth bear, many birds.")]),
+ ("karhandla", "Karhandla", "Umred-Karhandla Wildlife Sanctuary", "Maharashtra",
+  "A compact sanctuary near Nagpur that suits a day trip or a weekend.",
+  [("Areas / gates", "Karhandla, Gothangaon and Pauni."),
+   ("Weekly closure", "Depends on the gate. We confirm it for your date."),
+   ("Season", "Usually October to June."),
+   ("Getting there", "Nagpur airport, roughly 70 km."),
+   ("Wildlife", "Tiger, leopard, gaur, wild dog, sambar, chital.")]),
+]
+PORTALS = ('<a href="https://safaribooking.mahaforest.gov.in/" rel="noopener">Maharashtra Forest Department</a>',
+           '<a href="https://forest.mponline.gov.in/" rel="noopener">MP Online (Madhya Pradesh Forest)</a>')
+B = html.escape(C["brand"])
+TEL = "tel:" + C["phone"].replace(" ", "")
+WA = f'https://wa.me/{C["whatsapp"]}?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20jungle%20safari'
+DISCLOSURE = (f"{B} is a private safari booking and travel assistance service. We are <strong>not a government website</strong> "
+              "and are not affiliated with or authorised by any Forest Department.")
+
+def art(i):
+    sky = ["#f6c36b", "#a9d3c0", "#f3d9a0", "#e9a679", "#bcd7a5", "#c6cfe8"][i]
+    trees = "".join(f'<path d="M{x} 130V{h+25}M{x} {h}l-22 45h44z"/>' for x, h in zip((20, 68, 125, 250, 305, 360), (52, 30, 66, 58, 24, 46)))
+    return (f'<svg class="art" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            f'<rect width="380" height="130" fill="{sky}"/><circle cx="{150+i*18}" cy="48" r="22" fill="#fff6dc"/>'
+            f'<path d="M0 100q95-45 190-8t190-12v50H0z" fill="#4f8a58"/><g fill="#173f2a" stroke="#173f2a" stroke-width="4">{trees}</g>'
+            f'<path d="M0 118q190-22 380 0v12H0z" fill="#123524"/></svg>')
+
+HEROART = ('<svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#06180f" d="M0 150V80' +
+           "".join(f"l20 -{30+(i*17)%45} 20 {30+(i*17)%45}" for i in range(30)) + 'V150z"/></svg>')
+
+def form(park=""):
+    opts = "".join(f'<option{" selected" if n == park else ""}>{n}</option>' for _, n, *_ in PARKS)
+    return f'''<form id="enquire" action="/enquire.php" method="post" data-lead>
+<h2>Check safari availability</h2>
+<label for="park">Park</label><select id="park" name="park"><option value="">Choose a park</option>{opts}</select>
+<div class="two"><div><label for="date">Safari date</label><input id="date" name="date" type="date"></div>
+<div><label for="people">Travellers</label><input id="people" name="people" type="number" min="1" max="60" inputmode="numeric" placeholder="2"></div></div>
+<label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
+<label for="phone">Mobile / WhatsApp number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" pattern="\\+?[0-9 \\(\\)\\-]{{10,18}}">
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent small"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by call, WhatsApp or email about this enquiry, as described in the <a href="/privacy.html">Privacy Policy</a>.</span></label>
+<button class="btn" type="submit">Get my safari quote</button>
+<p class="small">No payment now. Private service, not a government website. Permits are subject to Forest Department availability.</p>
+</form>'''
+
+def hero(h1, sub, park=""):
+    return f'''<div class="hero">{HEROART}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
+<ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
+<li>Itemised quote that shows our service charge</li><li>Stay and transport on request</li></ul>
+<a class="btn alt" href="{WA}">Chat on WhatsApp</a></div>{form(park)}</div></div>'''
+
+def cards():
+    return '<div class="grid">' + "".join(
+        f'<article class="card">{art(i)}<div class="in"><h3>{full}</h3><p class="small">{state}</p><p>{s}</p>'
+        f'<a class="btn" href="/{slug}-safari.html">{n} safari details</a></div></article>'
+        for i, (slug, n, full, state, s, _) in enumerate(PARKS)) + "</div>"
+
+def faq(items):
+    return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
+
+FAQ = [
+ (f"Is {B} a government website?", "No. We are a private company that helps you plan and book. You can also book permits yourself on the official portals: " + " and ".join(PORTALS) + "."),
+ ("What do I pay you for?", "Our quote lists the permit, vehicle and guide charges and our own service charge separately, so you can see what we add for our help."),
+ ("Is my booking confirmed when I send the form?", "No. The form is an enquiry. A booking is confirmed only after you accept the quote, pay, and we share the permit issued by the Forest Department."),
+ ("Will I definitely see a tiger?", "No one can promise that. These are wild animals in a natural forest, and sightings differ on every drive."),
+ ("How early should I book?", "As early as you can, especially for weekends, holidays and popular core gates. Official booking opens months ahead."),
+ ("What ID is needed?", "Each traveller's photo ID details are needed for the permit. Carry the same original ID on the safari. Foreign nationals need their passport."),
+]
+STEPS = '''<section class="tint"><div class="wrap"><h2>How booking works</h2><div class="grid">
+<div class="card"><div class="in"><h3>1. Send your dates</h3><p>Tell us the park, date and number of travellers.</p></div></div>
+<div class="card"><div class="in"><h3>2. Get an itemised quote</h3><p>We check availability and share the gate options, total price and terms.</p></div></div>
+<div class="card"><div class="in"><h3>3. Pay and receive your permit</h3><p>After you approve, we book and send you the permit details.</p></div></div>
+</div></div></section>'''
+
+def page(file, title, desc, main, lead=True, noindex=False, body=""):
+    links = "".join(f'<li><a href="/{s}-safari.html">{n} safari</a></li>' for s, n, *_ in PARKS)
+    tags = ""
+    if C["gtm_id"]:
+        tags += f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)}})(window,document,'script','dataLayer','{C['gtm_id']}');</script>"
+    if C["google_ads_id"]:
+        tags += f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["google_ads_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{C["google_ads_id"]}")</script>'
+    site = json.dumps({"ads": C["google_ads_id"], "lead": C["ads_lead_label"], "call": C["ads_call_label"], "wa": C["ads_whatsapp_label"]})
+    bar = f'<div class="bar"><a class="btn alt" href="{TEL}">Call</a><a class="btn alt" href="{WA}">WhatsApp</a><a class="btn" href="#enquire">Enquire Now</a></div>'
+    cta = '<a class="btn tab" href="#enquire">Enquire Now</a>' + bar if lead else ""
+    robots = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{C["domain"]}/{"" if file == "index.html" else file}">'
+    (OUT / file).write_text(f'''<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">{robots}<link rel="stylesheet" href="/style.css">{tags}</head>
+<body{body}>
+<div class="note">{DISCLOSURE}</div>
+<header><div class="wrap"><a class="logo" href="/">The Jungle <span>Tours</span></a>
+<nav><a href="/#parks">Safari parks</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+<a class="btn" href="{TEL}">Call {C["phone"]}</a></div></header>
+<main>{main}</main>
+<footer><div class="wrap"><div class="grid">
+<div><strong>{B}</strong><p>Operated by {C["legal_name"]}<br>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
+<div><strong>Safari parks</strong><ul>{links}</ul></div>
+<div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li></ul></div>
+</div><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p></div></footer>
+{cta}<script>window.SITE={site}</script><script src="/site.js"></script>
+</body></html>''')
+
+def prose(h, inner):
+    return f'<section><div class="wrap prose"><h1>{h}</h1>{inner}</div></section>'
+
+def build():
+    shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
+    for f in ("style.css", "site.js"):
+        shutil.copy(R / "src" / f, OUT / f)
+    (OUT / "enquire.php").write_text((R / "src/enquire.php").read_text().replace("__EMAIL__", C["email"]).replace("__DOMAIN__", C["domain"]))
+    page("index.html", f"Jungle Safari Booking Assistance: Tadoba, Pench, Kanha | {B}",
+         "Private booking assistance for jungle safaris in Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla. Itemised quotes.",
+         hero("Plan your jungle safari in Central India", "Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.")
+         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + STEPS
+         + f'<section><div class="wrap prose"><h2>Common questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Get my safari quote</a></p></div></section>')
+    for slug, n, full, state, s, facts in PARKS:
+        rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
+        portal = PORTALS[1] if slug in ("kanha", "bandhavgarh") else (" or ".join(PORTALS) if slug == "pench" else PORTALS[0])
+        page(f"{slug}-safari.html", f"{n} Safari Booking Assistance | {B}",
+             f"Enquire about a {n} jungle safari: gates, season, weekly closures and permit help from a private booking service.",
+             hero(f"{n} jungle safari booking assistance", s, n)
+             + f'<section><div class="wrap prose"><h2>{full}: plan your visit</h2><table>{rows}</table>'
+             f'<p class="small">Gates, closures and seasons are set by the Forest Department and can change. We confirm them for your date. Official portal: {portal}.</p></div></section>'
+             + STEPS + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
+    page("about.html", f"About | {B}", f"Who runs {B} and what we do.", prose("About us",
+         f"<p>{B} is operated by {C['legal_name']}. We are a private aggregator that helps travellers plan jungle safaris and arrange permits, stays and transport.</p><p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>"), lead=False)
+    page("contact.html", f"Contact | {B}", f"Contact {B}.",
+         hero("Talk to us", f'Call <a style="color:#fff" href="{TEL}">{C["phone"]}</a> or email {C["email"]}. {C["hours"]}. {C["address"]}.'))
+    page("thank-you.html", f"Thank you | {B}", "Enquiry received.", prose("Thank you, we have your enquiry",
+         f'<p>Our team will contact you during {C["hours"]}. This is not yet a confirmed booking.</p><p><a class="btn alt" href="{WA}">Message us on WhatsApp</a></p><p><a href="/">Back to home</a></p>'), lead=False, noindex=True, body=' data-thanks="1"')
+    d = f"<p class='small'>Effective: {C['policy_date']}</p>"
+    page("privacy.html", f"Privacy Policy | {B}", "How we handle your information.", prose("Privacy Policy", d + f"""
+<p>{C['legal_name']} ("we") runs this website.</p><h2>What we collect</h2><ul><li>Details you give us: name, phone, email, park, date and number of travellers.</li><li>For confirmed bookings, the traveller details and ID information the Forest Department requires.</li><li>Technical and advertising data: page visited, ad click identifiers and campaign tags, and cookies or similar storage.</li></ul>
+<h2>Why we use it</h2><p>To answer your enquiry, make bookings you ask for, keep records required by law, and measure how our advertising performs.</p>
+<h2>Who we share it with</h2><p>Forest Department booking systems, hotels and transport operators needed for your trip, our hosting and communication providers, and Google for ad measurement. We do not sell your personal information.</p>
+<h2>Cookies and Google Ads</h2><p>We may use Google Ads and Google Analytics tags, which set cookies. You can control ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> and block cookies in your browser.</p>
+<h2>Retention and your choices</h2><p>We keep data only as long as needed for the purposes above or as law requires. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:{C['email']}">{C['email']}</a>. The same address handles complaints.</p>"""), lead=False)
+    page("terms.html", f"Terms | {B}", "Terms of service.", prose("Terms of Service", d + f"""
+<p>{C['legal_name']} provides private booking assistance under the name {B}.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
+<h2>Prices</h2><p>Each quote lists government charges and our service charge before you pay. Changes in government fees before the permit is issued are passed on only with your approval.</p>
+<h2>Forest rules</h2><p>Permits, gates, vehicles, guides, timings and closures are controlled by the Forest Department. Travellers must give accurate details, carry the original ID used for booking and follow park rules. Sightings are not guaranteed.</p>
+<h2>Disruption</h2><p>If the authorities cancel or restrict a safari, we will pass on any refund or alternative they offer, as set out in our Cancellation and Refund Policy.</p>"""), lead=False)
+    page("refunds.html", f"Cancellation & Refunds | {B}", "Cancellation and refund policy.", prose("Cancellation and Refund Policy", d + f"""
+<h2>Government permit charges</h2><p>Cancellation, rescheduling and refunds of permit charges follow the rules of the Forest Department that issued the permit. Many permits are partly or fully non-refundable.</p>
+<h2>Our service charge</h2><p>Non-refundable once the permit has been booked. If we cannot obtain the permit, you receive a full refund of what you paid for it, including our service charge.</p>
+<h2>Stay and transport</h2><p>The supplier's cancellation terms are shared with your quote.</p>
+<h2>How to request</h2><p>Write to <a href="mailto:{C['email']}">{C['email']}</a> with your booking details. Approved refunds go to the original payment method, normally within 7 to 10 working days.</p>"""), lead=False)
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
+    urls = "".join(f"<url><loc>{C['domain']}/{'' if p.name == 'index.html' else p.name}</loc></url>" for p in sorted(OUT.glob('*.html')) if p.name != "thank-you.html")
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+
+left = [k for k, v in C.items() if str(v).startswith("[") or "00000" in str(v)]
+if left and "--release" in sys.argv:
+    sys.exit("Fill these in config.json first: " + ", ".join(left))
+build()
+print("built", len(list(OUT.glob('*.html'))), "pages; placeholders:", left)
