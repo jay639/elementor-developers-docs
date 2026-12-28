@@ -5,6 +5,9 @@ import json, shutil, sys, html, pathlib
 R = pathlib.Path(__file__).parent
 C = json.loads((R / "config.json").read_text())
 OUT = R / "dist"
+# photos: src/img/<key>.jpg plus an entry in src/img/credits.json
+CREDITS_FILE = R / "src/img/credits.json"
+PHOTOS = json.loads(CREDITS_FILE.read_text()) if CREDITS_FILE.exists() else {}
 
 # slug, short name, full name, state, summary, facts
 PARKS = [
@@ -85,15 +88,24 @@ def form(park=""):
 <p class="small">No payment now. Private service, not a government website. Permits are subject to Forest Department availability.</p>
 </form>'''
 
-def hero(h1, sub, park=""):
-    return f'''<div class="hero">{HEROART}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
+def hero(h1, sub, park="", photo="hero"):
+    if photo in PHOTOS:
+        cls, back = "hero has-photo", f'<img class="bg" src="/img/{photo}.jpg" alt="" fetchpriority="high">'
+    else:
+        cls, back = "hero", HEROART
+    return f'''<div class="{cls}">{back}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
 <ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
 <li>Itemised quote that shows our service charge</li><li>Stay and transport on request</li></ul>
 <a class="btn alt" href="{WA}">Chat on WhatsApp</a></div>{form(park)}</div></div>'''
 
+def picture(key, i, alt):
+    if key not in PHOTOS:
+        return art(i)
+    return f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
+
 def cards():
     return '<div class="grid">' + "".join(
-        f'<article class="card">{art(i)}<div class="in"><h3>{full}</h3><p class="small">{state}</p><p>{s}</p>'
+        f'<article class="card">{picture(slug, i, full)}<div class="in"><h3>{full}</h3><p class="small">{state}</p><p>{s}</p>'
         f'<a class="btn" href="/{slug}-safari.html">{n} safari details</a></div></article>'
         for i, (slug, n, full, state, s, _) in enumerate(PARKS)) + "</div>"
 
@@ -137,7 +149,7 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <footer><div class="wrap"><div class="grid">
 <div><strong>{B}</strong><p>Operated by {C["legal_name"]}<br>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
 <div><strong>Safari parks</strong><ul>{links}</ul></div>
-<div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li></ul></div>
+<div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li>{'<li><a href="/credits.html">Photo credits</a></li>' if PHOTOS else ''}</ul></div>
 </div><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p></div></footer>
 {cta}<script>window.SITE={site}</script><script src="/site.js"></script>
 </body></html>''')
@@ -160,7 +172,7 @@ def build():
         portal = PORTALS[1] if slug in ("kanha", "bandhavgarh") else (" or ".join(PORTALS) if slug == "pench" else PORTALS[0])
         page(f"{slug}-safari.html", f"{n} Safari Booking Assistance | {B}",
              f"Enquire about a {n} jungle safari: gates, season, weekly closures and permit help from a private booking service.",
-             hero(f"{n} jungle safari booking assistance", s, n)
+             hero(f"{n} jungle safari booking assistance", s, n, slug)
              + f'<section><div class="wrap prose"><h2>{full}: plan your visit</h2><table>{rows}</table>'
              f'<p class="small">Gates, closures and seasons are set by the Forest Department and can change. We confirm them for your date. Official portal: {portal}.</p></div></section>'
              + STEPS + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
@@ -187,6 +199,11 @@ def build():
 <h2>Our service charge</h2><p>Non-refundable once the permit has been booked. If we cannot obtain the permit, you receive a full refund of what you paid for it, including our service charge.</p>
 <h2>Stay and transport</h2><p>The supplier's cancellation terms are shared with your quote.</p>
 <h2>How to request</h2><p>Write to <a href="mailto:{C['email']}">{C['email']}</a> with your booking details. Approved refunds go to the original payment method, normally within 7 to 10 working days.</p>"""), lead=False)
+    if PHOTOS:
+        shutil.copytree(R / "src/img", OUT / "img", ignore=shutil.ignore_patterns("*.json"))
+        items = "".join(f'<li>{html.escape(k.title())}: <a href="{c["page"]}">{html.escape(c["title"])}</a> by {html.escape(c["author"])}, '
+                        f'<a href="{c.get("licurl") or c["page"]}">{html.escape(c["lic"])}</a>. Resized and cropped.</li>' for k, c in PHOTOS.items())
+        page("credits.html", f"Photo credits | {B}", "Photo credits.", prose("Photo credits", f"<ul>{items}</ul>"), lead=False)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{C['domain']}/{'' if p.name == 'index.html' else p.name}</loc></url>" for p in sorted(OUT.glob('*.html')) if p.name != "thank-you.html")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
