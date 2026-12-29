@@ -1,0 +1,59 @@
+{
+ "hero": {
+  "title": "Tiger at Tadoba 17th may.jpg",
+  "author": "Korrastar",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiger_at_Tadoba_17th_may.jpg",
+  "alt": "Tiger resting in grass at Tadoba"
+ },
+ "tadoba": {
+  "title": "Bamboo-Lined Forest Trail in Tadoba Andhari National Park.jpg",
+  "author": "Rohit Sharma",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Bamboo-Lined_Forest_Trail_in_Tadoba_Andhari_National_Park.jpg",
+  "alt": "Bamboo-lined forest trail in Tadoba"
+ },
+ "pench": {
+  "title": "Pench landscape by Ananth T.jpg",
+  "author": "Anantht84",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pench_landscape_by_Ananth_T.jpg",
+  "alt": "Grassland in Pench Tiger Reserve"
+ },
+ "kanha": {
+  "title": "Sunrise by the lake (50998865949).jpg",
+  "author": "Kandukuru Nagarjun",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunrise_by_the_lake_(50998865949).jpg",
+  "alt": "Sunrise over a lake in Kanha"
+ },
+ "bandhavgarh": {
+  "title": "Grasslands of Bandhavgarh National Park.jpg",
+  "author": "Swaroop Singha Roy",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Grasslands_of_Bandhavgarh_National_Park.jpg",
+  "alt": "Safari jeep on a track in Bandhavgarh"
+ },
+ "nagzira": {
+  "title": "NAGZIRA WILDLIFE SANCTUARY1.jpg",
+  "author": "ANWESHAANNA",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:NAGZIRA_WILDLIFE_SANCTUARY1.jpg",
+  "alt": "Forest road inside Nagzira"
+ },
+ "karhandla": {
+  "title": "Sambar deer in habitat.jpg",
+  "author": "UdayKiran28",
+  "lic": "CC0 1.0",
+  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambar_deer_in_habitat.jpg",
+  "alt": "Representative photo: sambar deer in Tadoba",
+  "label": "Representative photo (Tadoba)"
+ }
+}

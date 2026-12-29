@@ -69,5 +69,11 @@ footer ul{list-style:none}
 }
 .art.photo{height:200px;object-fit:cover}
 .hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero.has-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#06180fe6,#06180f99 60%,#06180f66)}
+.hero.has-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#06180fbf,#06180f73 55%,#06180f33)}
 .hero.has-photo .wrap{z-index:1}
+.card{position:relative}
+.rep{position:absolute;z-index:2;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:4px}
+.card .rep{top:8px;left:8px}
+.hero>.rep{top:8px;right:8px}
+.hero.has-photo>img.bg{object-position:30% 40%}
+.hero.has-photo h1,.hero.has-photo .wrap>div>p,.hero.has-photo .ticks{text-shadow:0 1px 8px #000c}

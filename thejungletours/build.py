@@ -93,6 +93,8 @@ def hero(h1, sub, park="", photo="hero"):
         cls, back = "hero has-photo", f'<img class="bg" src="/img/{photo}.jpg" alt="" fetchpriority="high">'
     else:
         cls, back = "hero", HEROART
+    if "label" in PHOTOS.get(photo, {}):
+        back += f'<small class="rep">{PHOTOS[photo]["label"]}</small>'
     return f'''<div class="{cls}">{back}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
 <ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
 <li>Itemised quote that shows our service charge</li><li>Stay and transport on request</li></ul>
@@ -101,7 +103,8 @@ def hero(h1, sub, park="", photo="hero"):
 def picture(key, i, alt):
     if key not in PHOTOS:
         return art(i)
-    return f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
+    tag = f'<small class="rep">{PHOTOS[key]["label"]}</small>' if "label" in PHOTOS[key] else ""
+    return tag + f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
 
 def cards():
     return '<div class="grid">' + "".join(
@@ -120,6 +123,14 @@ FAQ = [
  ("How early should I book?", "As early as you can, especially for weekends, holidays and popular core gates. Official booking opens months ahead."),
  ("What ID is needed?", "Each traveller's photo ID details are needed for the permit. Carry the same original ID on the safari. Foreign nationals need their passport."),
 ]
+WHY = '''<section class="tint"><div class="wrap"><h2>Why choose us</h2><div class="grid">''' + "".join(
+    f'<div class="card"><div class="in"><h3>{h}</h3><p>{t}</p></div></div>' for h, t in [
+    ("Six parks, one enquiry", "Compare Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla without searching park by park."),
+    ("Help picking the right gate", "Tell us your dates and starting city, and we suggest gates that suit your plan, subject to availability."),
+    ("Clear, itemised pricing", "Government charges and our service charge are shown separately before you pay."),
+    ("Trip planning in one place", "Ask for a stay and transport along with your safari permit."),
+    ("Honest advice", "We tell you when a gate is full or closed. We never promise a tiger sighting."),
+    ("Easy to reach", "Call, WhatsApp or send the form, whichever suits you.")]) + "</div></div></section>"
 STEPS = '''<section class="tint"><div class="wrap"><h2>How booking works</h2><div class="grid">
 <div class="card"><div class="in"><h3>1. Send your dates</h3><p>Tell us the park, date and number of travellers.</p></div></div>
 <div class="card"><div class="in"><h3>2. Get an itemised quote</h3><p>We check availability and share the gate options, total price and terms.</p></div></div>
@@ -165,7 +176,7 @@ def build():
     page("index.html", f"Jungle Safari Booking Assistance: Tadoba, Pench, Kanha | {B}",
          "Private booking assistance for jungle safaris in Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla. Itemised quotes.",
          hero("Plan your jungle safari in Central India", "Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.")
-         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + STEPS
+         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + WHY + STEPS.replace('class="tint"', '')
          + f'<section><div class="wrap prose"><h2>Common questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Get my safari quote</a></p></div></section>')
     for slug, n, full, state, s, facts in PARKS:
         rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
@@ -202,7 +213,7 @@ def build():
     if PHOTOS:
         shutil.copytree(R / "src/img", OUT / "img", ignore=shutil.ignore_patterns("*.json"))
         items = "".join(f'<li>{html.escape(k.title())}: <a href="{c["page"]}">{html.escape(c["title"])}</a> by {html.escape(c["author"])}, '
-                        f'<a href="{c.get("licurl") or c["page"]}">{html.escape(c["lic"])}</a>. Resized and cropped.</li>' for k, c in PHOTOS.items())
+                        f'<a href="{c.get("licurl") or c["page"]}">{html.escape(c["lic"])}</a>. Resized; cropped to fit the layout.</li>' for k, c in PHOTOS.items())
         page("credits.html", f"Photo credits | {B}", "Photo credits.", prose("Photo credits", f"<ul>{items}</ul>"), lead=False)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{C['domain']}/{'' if p.name == 'index.html' else p.name}</loc></url>" for p in sorted(OUT.glob('*.html')) if p.name != "thank-you.html")
