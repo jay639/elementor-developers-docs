@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static site into dist/. `python3 build.py --release` refuses placeholders."""
-import json, shutil, sys, html, pathlib
+import json, re, shutil, sys, html, pathlib
 
 R = pathlib.Path(__file__).parent
 C = json.loads((R / "config.json").read_text())
@@ -275,8 +275,17 @@ def build():
     urls = "".join(f"<url><loc>{C['domain']}/{'' if p.name == 'index.html' else p.name}</loc></url>" for p in sorted(OUT.glob('*.html')) if p.name != "thank-you.html")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 
+def make_relative():
+    """All pages sit in one folder, so relative links work in any folder, not only the domain root."""
+    for p in OUT.glob("*.html"):
+        h = p.read_text()
+        h = h.replace('href="/#parks"', 'href="index.html#parks"').replace('href="/"', 'href="index.html"')
+        h = re.sub(r'(href|src|action)="/(?!/)', r'\1="', h)
+        p.write_text(h)
+
 left = [k for k, v in C.items() if str(v).startswith("[") or "00000" in str(v)]
 if left and "--release" in sys.argv:
     sys.exit("Fill these in config.json first: " + ", ".join(left))
 build()
+make_relative()
 print("built", len(list(OUT.glob('*.html'))), "pages; placeholders:", left)
