@@ -99,7 +99,7 @@ def hero(h1, sub, park="", photo="hero"):
         back += f'<small class="rep">{PHOTOS[photo]["label"]}</small>'
     return f'''<div class="{cls}">{back}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
 <ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
-<li>Stay and transport on request</li></ul>
+<li>Resort booking and taxi from Nagpur</li></ul>
 <a class="btn alt" href="{WA}">Chat on WhatsApp</a></div>{form(park)}</div></div>'''
 
 def picture(key, i, alt):
@@ -111,7 +111,7 @@ def picture(key, i, alt):
 def home_hero():
     return f'''<div class="banner"><img src="/img/home.jpg" alt="{PHOTOS["home"]["alt"]}" fetchpriority="high" width="1672" height="941">
 <div class="wrap"><div class="head"><h1>Plan your jungle safari in Central India</h1><p>Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.</p></div></div></div>
-<div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Stay and transport on request</li></ul></div>'''
+<div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Resort booking and taxi from Nagpur</li></ul></div>'''
 
 def slider():
     keys = ["card-bandhavgarh", "peacock", "elephant", "chital", "card-pench", "kangaroo", "card-kanha", "card-karhandla", "card-nagzira"]
@@ -119,6 +119,42 @@ def slider():
     return ('<section class="tint"><div class="wrap"><h2>Wildlife moments</h2><p class="small">A look at wildlife from India and beyond. Not all of these animals live in the parks we serve.</p>'
             f'<div class="slider"><div class="track" tabindex="0">{slides}</div><button type="button" class="prev" aria-label="Previous photo">&#8249;</button>'
             '<button type="button" class="next" aria-label="Next photo">&#8250;</button></div></div></section>')
+
+# extra reading for each park page: paragraphs, then highlights
+ABOUT = {
+ "tadoba": (["Tadoba became Maharashtra's first national park in 1955. Together with the neighbouring Andhari Wildlife Sanctuary it forms the tiger reserve, in Chandrapur district.",
+   "The forest is mostly teak and bamboo, with lakes and waterholes such as Tadoba Lake that draw animals in the dry months."],
+   [("Good for", "Weekend trips from Nagpur and repeat safaris across core and buffer gates."), ("Best time", "October to March is pleasant. April to June is hot, when animals often stay close to water.")]),
+ "pench": (["Pench takes its name from the Pench River, which runs through the reserve. The forest spreads across Seoni and Chhindwara in Madhya Pradesh and Nagpur district in Maharashtra.",
+   "These hills are widely linked with the setting of Rudyard Kipling's The Jungle Book."],
+   [("Good for", "Families and short breaks, thanks to the short drive from Nagpur."), ("Best time", "October to March for comfortable weather and birdlife. April to June for drier, more open forest.")]),
+ "kanha": (["Kanha was declared a national park in 1955 and was among the first Project Tiger reserves in 1973. It lies in Mandla and Balaghat districts.",
+   "Its wide meadows and sal forest are known for the recovery of the hard-ground barasingha, which was once close to disappearing."],
+   [("Good for", "Travellers who want scenery and variety, ideally over two or three days."), ("Best time", "Winter mornings are misty and cold, so carry warm layers. Summer is hot with clearer views.")]),
+ "bandhavgarh": (["Bandhavgarh, in Umaria district, became a national park in 1968 and a tiger reserve in 1993.",
+   "The old Bandhavgarh Fort rises above the forest, and the reserve has ancient rock-cut remains, including a large reclining Vishnu known as Shesh Shaiya."],
+   [("Good for", "Wildlife photographers and travellers planning several safaris."), ("Best time", "October to March is comfortable. April to June is hot, with more activity around waterholes.")]),
+ "nagzira": (["Nagzira lies in Gondia and Bhandara districts and was notified as a wildlife sanctuary in 1970. It is now part of the Navegaon-Nagzira Tiger Reserve.",
+   "Hilly, thickly wooded country with a lake at its heart makes it a calm place for a slower safari."],
+   [("Good for", "Nature lovers who enjoy birds, birdwatching and quieter tracks."), ("Best time", "October to February for birds and cool weather. Summer for activity near water.")]),
+ "karhandla": (["Umred-Karhandla is a sanctuary in Nagpur and Bhandara districts, close to the Wainganga River.",
+   "It forms part of the forest corridor that links wildlife populations between nearby reserves, including Tadoba."],
+   [("Good for", "A day safari or an overnight stay from Nagpur."), ("Best time", "October to June, with cooler weather up to February.")]),
+}
+
+def about_park(slug, n):
+    paras, points = ABOUT[slug]
+    return (f'<section class="tint"><div class="wrap prose"><h2>About {n}</h2>' + "".join(f"<p>{p}</p>" for p in paras)
+            + "".join(f"<h3>{h}</h3><p>{t}</p>" for h, t in points) + "</div></section>")
+
+def services(park=None):
+    stay = f"We book resorts near {park}" if park else "We book resorts near all six parks"
+    trip = f"Taxi service from Nagpur to {park}" if park else "Taxi service from Nagpur to all national parks"
+    dist = "" if park else "<p class=\"dist\">Tadoba &middot; Pench &middot; Kanha &middot; Bandhavgarh &middot; Nagzira &middot; Karhandla</p>"
+    return (f'<section class="services"><div class="wrap"><h2>Safari, resort and taxi in one booking</h2><div class="grid">'
+            f'<div class="card"><div class="in">{icon("bed")}<h3>Resort booking</h3><p>{stay}. Tell us your budget and dates, and we share the options.</p></div></div>'
+            f'<div class="card"><div class="in">{icon("car")}<h3>{trip}</h3><p>Travel from Nagpur to the park and back with our taxi service. Ask for your fare with your safari quote.</p>{dist}</div></div>'
+            f'</div><p><a class="btn" href="#enquire">Get safari + resort + taxi quote</a></p></div></section>')
 
 def cards():
     return '<div class="grid">' + "".join(
@@ -147,6 +183,7 @@ ICONS = {
 }
 
 ICONS.update({
+    "car": '<path d="M5 16V11l2-5h10l2 5v5M3 16h18M6 16v3M18 16v3M5 11h14"/><circle cx="8" cy="13.500" r=".8"/><circle cx="16" cy="13.500" r=".8"/>',
     "home": '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
     "paw": '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="18.5" cy="10.500" r="2"/><path d="M8 18c0-3 2-5.5 4.2-5.500S16.500 15 16.500 18s-2.500 1.500-4.300 1.500S8 21 8 18z"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
@@ -169,7 +206,7 @@ WHY = '''<section class="tint"><div class="wrap"><h2>Why choose us</h2><div clas
     ("pin", "Six parks, one enquiry", "Compare Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla without searching park by park."),
     ("compass", "Help picking the right gate", "Tell us your dates and starting city, and we suggest gates that suit your plan, subject to availability."),
     ("receipt", "Clear, itemised pricing", "Government charges and our service charge are shown separately before you pay."),
-    ("bed", "Trip planning in one place", "Ask for a stay and transport along with your safari permit."),
+    ("bed", "Trip planning in one place", "Book your safari, resort and taxi from Nagpur together."),
     ("shield", "Honest advice", "We tell you when a gate is full or closed. We never promise a tiger sighting."),
     ("phone", "Easy to reach", "Call, WhatsApp or send the form, whichever suits you.")]) + "</div></div></section>"
 STEPS = '''<section class="tint"><div class="wrap"><h2>How booking works</h2><div class="grid">
@@ -216,9 +253,9 @@ def build():
         shutil.copy(R / "src" / f, OUT / f)
     (OUT / "enquire.php").write_text((R / "src/enquire.php").read_text().replace("__EMAIL__", C["email"]).replace("__DOMAIN__", C["domain"]))
     page("index.html", f"Jungle Safari Booking Assistance: Tadoba, Pench, Kanha | {B}",
-         "Private booking assistance for jungle safaris in Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla. Itemised quotes.",
+         "Private jungle safari booking assistance with resort booking and taxi from Nagpur to Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.",
          home_hero()
-         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + WHY + STEPS.replace('class="tint"', '') + slider()
+         + services() + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + WHY + STEPS.replace('class="tint"', '') + slider()
          + f'<section><div class="wrap prose"><h2>Common questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Get my safari quote</a></p></div></section>')
     for slug, n, full, state, s, facts in PARKS:
         rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
@@ -228,7 +265,7 @@ def build():
              hero(f"{n} jungle safari booking assistance", s, n, slug)
              + f'<section><div class="wrap prose"><h2>{full}: plan your visit</h2><table>{rows}</table>'
              f'<p class="small">Gates, closures and seasons are set by the Forest Department and can change. We confirm them for your date. Official portal: {portal}.</p></div></section>'
-             + STEPS + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
+             + about_park(slug, n) + services(n) + STEPS.replace('class="tint"', '') + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
     why = "".join(f'<li>{icon(i)}<div><h3>{h}</h3><p>{t}</p></div></li>' for i, h, t in [
         ("compass", "Gate and date guidance", "We help you choose a park, gate and slot that fit your travel plan, subject to availability."),
         ("receipt", "Itemised quotes", "Government charges and our service charge are listed separately before you pay."),
