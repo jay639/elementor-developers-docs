@@ -275,7 +275,7 @@ def build():
     page("about.html", f"About | {B}", f"Who runs {B}, what we do and why travellers can book through us.",
          prose("About us", f"<p>{B} is a private safari booking and travel assistance service based at {C['address']}. We help travellers plan jungle safaris in Maharashtra and Madhya Pradesh and arrange permits, stays and transport.</p>"
                f"<h2>What we do</h2><p>Safari planning can mean comparing several parks, two state booking systems, different gates and different weekly closures. You tell us your dates and group size, and we come back with the options and an itemised quote.</p>"
-               f"<ul><li>Safari permit booking assistance</li><li>Help choosing parks, gates and timings</li><li>Stay near the park, on request</li><li>Pick-up, drop and local transport, on request</li></ul>"
+               f"<ul><li>Safari permit booking assistance</li><li>Help choosing parks, gates and timings</li><li>Resort booking near all the parks</li><li>Taxi service from Nagpur to all national parks</li></ul>"
                f"<p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>")
          + f'<section class="tint"><div class="wrap split"><div><h2>Why us</h2><ul class="why">{why}</ul><a class="btn" href="/contact.html">Plan my safari</a></div>'
            f'<img src="/img/bandhavgarh.jpg" alt="{PHOTOS["bandhavgarh"]["alt"]}" loading="lazy" width="960" height="640"></div></section>'
