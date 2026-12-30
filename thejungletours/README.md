@@ -22,5 +22,5 @@ Static pages plus one PHP form handler. Works on ordinary PHP hosting.
 ## Check before launch
 - Gates, weekly closures and seasons (in `build.py`) came from third-party guides. Verify on the official portals.
 - The refund terms are a draft. Change them to match what you really do.
-- Photos are from Wikimedia Commons (see the Photo credits page; keep it). The Karhandla one is a labelled
+- Photos are from Wikimedia Commons (see the Photo credits page, linked from the Privacy Policy; keep it). The Karhandla one is a labelled
   representative photo from Tadoba. Replace with your own when you can.

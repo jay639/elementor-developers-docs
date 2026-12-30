@@ -99,7 +99,7 @@ def hero(h1, sub, park="", photo="hero"):
         back += f'<small class="rep">{PHOTOS[photo]["label"]}</small>'
     return f'''<div class="{cls}">{back}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
 <ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
-<li>Itemised quote that shows our service charge</li><li>Stay and transport on request</li></ul>
+<li>Stay and transport on request</li></ul>
 <a class="btn alt" href="{WA}">Chat on WhatsApp</a></div>{form(park)}</div></div>'''
 
 def picture(key, i, alt):
@@ -110,9 +110,8 @@ def picture(key, i, alt):
 
 def home_hero():
     return f'''<div class="banner"><img src="/img/home.jpg" alt="{PHOTOS["home"]["alt"]}" fetchpriority="high" width="1672" height="941">
-<div class="wrap"><div class="head"><h1>Plan your jungle safari in Central India</h1><p>Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.</p></div></div>
-<small class="rep">Illustrative image</small></div>
-<div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Itemised quote with our service charge</li><li>Stay and transport on request</li></ul></div>'''
+<div class="wrap"><div class="head"><h1>Plan your jungle safari in Central India</h1><p>Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.</p></div></div></div>
+<div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Stay and transport on request</li></ul></div>'''
 
 def slider():
     keys = ["card-bandhavgarh", "peacock", "elephant", "chital", "card-pench", "kangaroo", "card-kanha", "card-karhandla", "card-nagzira"]
@@ -203,7 +202,7 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <div><span class="flogo"><img src="/img/logo.png" alt="" width="{LOGO_W}" height="{LOGO_H}"></span><strong>{B}</strong><ul>
 <li>{mini("pin")}{C["address"]}</li><li><a href="{TEL}">{mini("phone")}{C["phone"]}</a></li><li><a href="mailto:{C["email"]}">{mini("mail")}{C["email"]}</a></li><li>{mini("clock")}{C["hours"]}</li></ul></div>
 <div><strong>Safari parks</strong><ul>{links}</ul></div>
-<div><strong>Company</strong><ul><li><a href="/">{mini("home")}Home</a></li><li><a href="/about.html">{mini("info")}About us</a></li><li><a href="/contact.html">{mini("mail")}Contact</a></li><li><a href="/privacy.html">{mini("lock")}Privacy Policy</a></li><li><a href="/terms.html">{mini("doc")}Terms</a></li><li><a href="/refunds.html">{mini("refund")}Cancellation &amp; Refunds</a></li>{f'<li><a href="/credits.html">{mini("camera")}Photo credits</a></li>' if PHOTOS else ''}</ul></div>
+<div><strong>Company</strong><ul><li><a href="/">{mini("home")}Home</a></li><li><a href="/about.html">{mini("info")}About us</a></li><li><a href="/contact.html">{mini("mail")}Contact</a></li><li><a href="/privacy.html">{mini("lock")}Privacy Policy</a></li><li><a href="/terms.html">{mini("doc")}Terms</a></li><li><a href="/refunds.html">{mini("refund")}Cancellation &amp; Refunds</a></li></ul></div>
 </div><p class="legal">&copy; {B} &middot; Designed by <a href="https://digitalprayas.co/" target="_blank" rel="noopener">Digital Prayas</a></p></div></footer>
 {cta}<script>window.SITE={site}</script><script src="/site.js"></script><script src="/slider.js"></script>
 </body></html>''')
@@ -255,7 +254,8 @@ def build():
 <h2>Why we use it</h2><p>To answer your enquiry, make bookings you ask for, keep records required by law, and measure how our advertising performs.</p>
 <h2>Who we share it with</h2><p>Forest Department booking systems, hotels and transport operators needed for your trip, our hosting and communication providers, and Google for ad measurement. We do not sell your personal information.</p>
 <h2>Cookies and Google Ads</h2><p>We may use Google Ads and Google Analytics tags, which set cookies. You can control ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> and block cookies in your browser.</p>
-<h2>Retention and your choices</h2><p>We keep data only as long as needed for the purposes above or as law requires. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:{C['email']}">{C['email']}</a>. The same address handles complaints.</p>"""), lead=False)
+<h2>Retention and your choices</h2><p>We keep data only as long as needed for the purposes above or as law requires. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:{C['email']}">{C['email']}</a>. The same address handles complaints.</p>
+<h2>Photo credits</h2><p>Some photos on this website are used under free licences. See the <a href="/credits.html">photo credits</a> for the authors and licences.</p>"""), lead=False)
     page("terms.html", f"Terms | {B}", "Terms of service.", prose("Terms of Service", d + f"""
 <p>{B} provides private booking assistance.</p><h2>Who we are</h2><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
 <h2>Prices</h2><p>Each quote lists government charges and our service charge before you pay. Changes in government fees before the permit is issued are passed on only with your approval.</p>
