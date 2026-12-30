@@ -57,6 +57,9 @@ PARKS = [
 PORTALS = ('<a href="https://safaribooking.mahaforest.gov.in/" rel="noopener">Maharashtra Forest Department</a>',
            '<a href="https://forest.mponline.gov.in/" rel="noopener">MP Online (Madhya Pradesh Forest)</a>')
 B = html.escape(C["brand"])
+with open(R / "src/img/logo.png", "rb") as _f:  # PNG header holds width and height
+    _w, _h = (int.from_bytes(x, "big") for x in (lambda d: (d[16:20], d[20:24]))(_f.read(24)))
+LOGO_H, LOGO_W = 64, round(64 * _w / _h)
 TEL = "tel:" + C["phone"].replace(" ", "")
 WA = f'https://wa.me/{C["whatsapp"]}?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20jungle%20safari'
 DISCLOSURE = (f"{B} is a private safari booking and travel assistance service. We are <strong>not a government website</strong> "
@@ -77,11 +80,11 @@ def form(park=""):
     opts = "".join(f'<option{" selected" if n == park else ""}>{n}</option>' for _, n, *_ in PARKS)
     return f'''<form id="enquire" action="/enquire.php" method="post" data-lead>
 <h2>Check safari availability</h2>
-<label for="park">Park</label><select id="park" name="park"><option value="">Choose a park</option>{opts}</select>
+<div><label for="park">Park</label><select id="park" name="park"><option value="">Choose a park</option>{opts}</select></div>
 <div class="two"><div><label for="date">Safari date</label><input id="date" name="date" type="date"></div>
 <div><label for="people">Travellers</label><input id="people" name="people" type="number" min="1" max="60" inputmode="numeric" placeholder="2"></div></div>
-<label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
-<label for="phone">Mobile / WhatsApp number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" pattern="\\+?[0-9 \\(\\)\\-]{{10,18}}">
+<div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+<div><label for="phone">Mobile / WhatsApp number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" pattern="\\+?[0-9 \\(\\)\\-]{{10,18}}"></div>
 <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <label class="consent small"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by call, WhatsApp or email about this enquiry, as described in the <a href="/privacy.html">Privacy Policy</a>.</span></label>
 <button class="btn" type="submit">Get my safari quote</button>
@@ -106,9 +109,22 @@ def picture(key, i, alt):
     tag = f'<small class="rep">{PHOTOS[key]["label"]}</small>' if "label" in PHOTOS[key] else ""
     return tag + f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
 
+def home_hero():
+    return f'''<div class="banner"><img src="/img/home.jpg" alt="{PHOTOS["home"]["alt"]}" fetchpriority="high" width="1672" height="941">
+<div class="wrap"><div class="head"><h1>Plan your jungle safari in Central India</h1><p>Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.</p></div></div>
+<small class="rep">Illustrative image</small></div>
+<div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Itemised quote with our service charge</li><li>Stay and transport on request</li></ul></div>'''
+
+def slider():
+    keys = ["card-bandhavgarh", "peacock", "elephant", "chital", "card-pench", "kangaroo", "card-kanha", "card-karhandla", "card-nagzira"]
+    slides = "".join(f'<figure><img src="/img/{k}.jpg" alt="{PHOTOS[k]["alt"]}" loading="lazy" width="800" height="533"><figcaption>{PHOTOS[k]["label"]}</figcaption></figure>' for k in keys)
+    return ('<section class="tint"><div class="wrap"><h2>Wildlife moments</h2><p class="small">A look at wildlife from India and beyond. Not all of these animals live in the parks we serve.</p>'
+            f'<div class="slider"><div class="track" tabindex="0">{slides}</div><button type="button" class="prev" aria-label="Previous photo">&#8249;</button>'
+            '<button type="button" class="next" aria-label="Next photo">&#8250;</button></div></div></section>')
+
 def cards():
     return '<div class="grid">' + "".join(
-        f'<article class="card">{picture(slug, i, full)}<div class="in"><h3>{full}</h3><p class="small">{state}</p><p>{s}</p>'
+        f'<article class="card">{picture("card-" + slug, i, full)}<div class="in"><h3>{full}</h3><p class="small">{state}</p><p>{s}</p>'
         f'<a class="btn" href="/{slug}-safari.html">{n} safari details</a></div></article>'
         for i, (slug, n, full, state, s, _) in enumerate(PARKS)) + "</div>"
 
@@ -123,14 +139,26 @@ FAQ = [
  ("How early should I book?", "As early as you can, especially for weekends, holidays and popular core gates. Official booking opens months ahead."),
  ("What ID is needed?", "Each traveller's photo ID details are needed for the permit. Carry the same original ID on the safari. Foreign nationals need their passport."),
 ]
+ICONS = {
+    "pin": '<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    "bed": '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+    "shield": '<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+}
+
+def icon(n):
+    return f'<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg></span>'
+
 WHY = '''<section class="tint"><div class="wrap"><h2>Why choose us</h2><div class="grid">''' + "".join(
-    f'<div class="card"><div class="in"><h3>{h}</h3><p>{t}</p></div></div>' for h, t in [
-    ("Six parks, one enquiry", "Compare Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla without searching park by park."),
-    ("Help picking the right gate", "Tell us your dates and starting city, and we suggest gates that suit your plan, subject to availability."),
-    ("Clear, itemised pricing", "Government charges and our service charge are shown separately before you pay."),
-    ("Trip planning in one place", "Ask for a stay and transport along with your safari permit."),
-    ("Honest advice", "We tell you when a gate is full or closed. We never promise a tiger sighting."),
-    ("Easy to reach", "Call, WhatsApp or send the form, whichever suits you.")]) + "</div></div></section>"
+    f'<div class="card"><div class="in">{icon(ic)}<h3>{h}</h3><p>{t}</p></div></div>' for ic, h, t in [
+    ("pin", "Six parks, one enquiry", "Compare Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla without searching park by park."),
+    ("compass", "Help picking the right gate", "Tell us your dates and starting city, and we suggest gates that suit your plan, subject to availability."),
+    ("receipt", "Clear, itemised pricing", "Government charges and our service charge are shown separately before you pay."),
+    ("bed", "Trip planning in one place", "Ask for a stay and transport along with your safari permit."),
+    ("shield", "Honest advice", "We tell you when a gate is full or closed. We never promise a tiger sighting."),
+    ("phone", "Easy to reach", "Call, WhatsApp or send the form, whichever suits you.")]) + "</div></div></section>"
 STEPS = '''<section class="tint"><div class="wrap"><h2>How booking works</h2><div class="grid">
 <div class="card"><div class="in"><h3>1. Send your dates</h3><p>Tell us the park, date and number of travellers.</p></div></div>
 <div class="card"><div class="in"><h3>2. Get an itemised quote</h3><p>We check availability and share the gate options, total price and terms.</p></div></div>
@@ -153,7 +181,7 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <title>{title}</title><meta name="description" content="{desc}">{robots}<link rel="stylesheet" href="/style.css">{tags}</head>
 <body{body}>
 <div class="note">{DISCLOSURE}</div>
-<header><div class="wrap"><a class="logo" href="/">The Jungle <span>Tours</span></a>
+<header><div class="wrap"><a class="logo" href="/"><img src="/img/logo.png" alt="{B}" width="{LOGO_W}" height="{LOGO_H}"></a>
 <nav><a href="/#parks">Safari parks</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 <a class="btn" href="{TEL}">Call {C["phone"]}</a></div></header>
 <main>{main}</main>
@@ -161,8 +189,8 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <div><strong>{B}</strong><p>Operated by {C["legal_name"]}<br>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
 <div><strong>Safari parks</strong><ul>{links}</ul></div>
 <div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li>{'<li><a href="/credits.html">Photo credits</a></li>' if PHOTOS else ''}</ul></div>
-</div><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p></div></footer>
-{cta}<script>window.SITE={site}</script><script src="/site.js"></script>
+</div><p>&copy; {B}</p></div></footer>
+{cta}<script>window.SITE={site}</script><script src="/site.js"></script><script src="/slider.js"></script>
 </body></html>''')
 
 def prose(h, inner):
@@ -170,13 +198,13 @@ def prose(h, inner):
 
 def build():
     shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
-    for f in ("style.css", "site.js"):
+    for f in ("style.css", "site.js", "slider.js"):
         shutil.copy(R / "src" / f, OUT / f)
     (OUT / "enquire.php").write_text((R / "src/enquire.php").read_text().replace("__EMAIL__", C["email"]).replace("__DOMAIN__", C["domain"]))
     page("index.html", f"Jungle Safari Booking Assistance: Tadoba, Pench, Kanha | {B}",
          "Private booking assistance for jungle safaris in Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla. Itemised quotes.",
-         hero("Plan your jungle safari in Central India", "Booking assistance for Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.")
-         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + WHY + STEPS.replace('class="tint"', '')
+         home_hero()
+         + f'<section id="parks"><div class="wrap"><h2>Choose your safari destination</h2>{cards()}</div></section>' + WHY + STEPS.replace('class="tint"', '') + slider()
          + f'<section><div class="wrap prose"><h2>Common questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Get my safari quote</a></p></div></section>')
     for slug, n, full, state, s, facts in PARKS:
         rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
@@ -201,7 +229,7 @@ def build():
 <h2>Cookies and Google Ads</h2><p>We may use Google Ads and Google Analytics tags, which set cookies. You can control ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> and block cookies in your browser.</p>
 <h2>Retention and your choices</h2><p>We keep data only as long as needed for the purposes above or as law requires. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:{C['email']}">{C['email']}</a>. The same address handles complaints.</p>"""), lead=False)
     page("terms.html", f"Terms | {B}", "Terms of service.", prose("Terms of Service", d + f"""
-<p>{C['legal_name']} provides private booking assistance under the name {B}.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
+<p>{C['legal_name']} provides private booking assistance under the name {B}.</p><h2>Who we are</h2><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
 <h2>Prices</h2><p>Each quote lists government charges and our service charge before you pay. Changes in government fees before the permit is issued are passed on only with your approval.</p>
 <h2>Forest rules</h2><p>Permits, gates, vehicles, guides, timings and closures are controlled by the Forest Department. Travellers must give accurate details, carry the original ID used for booking and follow park rules. Sightings are not guaranteed.</p>
 <h2>Disruption</h2><p>If the authorities cancel or restrict a safari, we will pass on any refund or alternative they offer, as set out in our Cancellation and Refund Policy.</p>"""), lead=False)
@@ -212,8 +240,8 @@ def build():
 <h2>How to request</h2><p>Write to <a href="mailto:{C['email']}">{C['email']}</a> with your booking details. Approved refunds go to the original payment method, normally within 7 to 10 working days.</p>"""), lead=False)
     if PHOTOS:
         shutil.copytree(R / "src/img", OUT / "img", ignore=shutil.ignore_patterns("*.json"))
-        items = "".join(f'<li>{html.escape(k.title())}: <a href="{c["page"]}">{html.escape(c["title"])}</a> by {html.escape(c["author"])}, '
-                        f'<a href="{c.get("licurl") or c["page"]}">{html.escape(c["lic"])}</a>. Resized; cropped to fit the layout.</li>' for k, c in PHOTOS.items())
+        items = "".join(f'<li>{html.escape(c.get("label") or k.title())}: <a href="{c["page"]}">{html.escape(c["title"])}</a> by {html.escape(c["author"])}, '
+                        f'<a href="{c.get("licurl") or c["page"]}">{html.escape(c["lic"])}</a>. Resized; cropped to fit the layout.</li>' for k, c in PHOTOS.items() if not c.get("own"))
         page("credits.html", f"Photo credits | {B}", "Photo credits.", prose("Photo credits", f"<ul>{items}</ul>"), lead=False)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{C['domain']}/{'' if p.name == 'index.html' else p.name}</loc></url>" for p in sorted(OUT.glob('*.html')) if p.name != "thank-you.html")

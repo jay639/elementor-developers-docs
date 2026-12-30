@@ -1,11 +1,7 @@
 {
  "hero": {
-  "title": "Tiger at Tadoba 17th may.jpg",
-  "author": "Korrastar",
-  "lic": "CC BY 4.0",
-  "licurl": "https://creativecommons.org/licenses/by/4.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Tiger_at_Tadoba_17th_may.jpg",
-  "alt": "Tiger resting in grass at Tadoba"
+  "own": true,
+  "alt": "Safari jeep on a forest track with a tiger on a rock"
  },
  "tadoba": {
   "title": "Bamboo-Lined Forest Trail in Tadoba Andhari National Park.jpg",
@@ -55,5 +51,99 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sambar_deer_in_habitat.jpg",
   "alt": "Representative photo: sambar deer in Tadoba",
   "label": "Representative photo (Tadoba)"
+ },
+ "home": {
+  "own": true,
+  "alt": "Travellers in a safari jeep watching a tiger on a rock"
+ },
+ "card-tadoba": {
+  "title": "Tiger at Tadoba 17th may.jpg",
+  "author": "Korrastar",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiger_at_Tadoba_17th_may.jpg",
+  "alt": "Tiger resting in grass",
+  "label": "Tiger"
+ },
+ "card-bandhavgarh": {
+  "title": "Bengal tiger (Panthera tigris tigris), Bandhavgarh National Park.jpg",
+  "author": "Thomas Fuhrmann",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris),_Bandhavgarh_National_Park.jpg",
+  "alt": "Tiger",
+  "label": "Tiger"
+ },
+ "card-pench": {
+  "title": "A leopard in the Bandhavgarh National Park in madhya pradesh, India.jpg",
+  "author": "Anuj shree",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:A_leopard_in_the_Bandhavgarh_National_Park_in_madhya_pradesh,_India.jpg",
+  "alt": "Leopard",
+  "label": "Leopard"
+ },
+ "card-kanha": {
+  "title": "Barasingha- kanha.jpg",
+  "author": "Davidvraju",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Barasingha-_kanha.jpg",
+  "alt": "Barasingha",
+  "label": "Barasingha"
+ },
+ "card-nagzira": {
+  "title": "Gaur bull, Satpura TR, 16th Feb 2016, AJT Johnsingh. P1010342.jpg",
+  "author": "A. J. T. Johnsingh",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Gaur_bull,_Satpura_TR,_16th_Feb_2016,_AJT_Johnsingh._P1010342.jpg",
+  "alt": "Gaur",
+  "label": "Gaur"
+ },
+ "card-karhandla": {
+  "title": "077 Sloth bear in Ranthambore National Park Photo by Giles Laurent.jpg",
+  "author": "Giles Laurent (gileslaurent.com)",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:077_Sloth_bear_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg",
+  "alt": "Sloth bear",
+  "label": "Sloth bear"
+ },
+ "peacock": {
+  "title": "004 Indian peafowl.jpg",
+  "author": "Drsssuresh1961",
+  "lic": "CC0 1.0",
+  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:004_Indian_peafowl.jpg",
+  "alt": "Peafowl",
+  "label": "Peafowl"
+ },
+ "elephant": {
+  "title": "Tusker roaming in the Forest.jpg",
+  "author": "Dasdhritiman",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Tusker_roaming_in_the_Forest.jpg",
+  "alt": "Elephant",
+  "label": "Elephant"
+ },
+ "chital": {
+  "title": "A herd of Spotted deers (Axis axis) grazing grass.jpg",
+  "author": "Pixel009",
+  "lic": "CC0 1.0",
+  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:A_herd_of_Spotted_deers_(Axis_axis)_grazing_grass.jpg",
+  "alt": "Spotted deer",
+  "label": "Spotted deer"
+ },
+ "kangaroo": {
+  "title": "Eastern Grey Kangaroo Feeding edited.jpg",
+  "author": "Toby Hudson (original), Durova (edit)",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_Kangaroo_Feeding_edited.jpg",
+  "alt": "Kangaroo",
+  "label": "Kangaroo"
  }
 }
