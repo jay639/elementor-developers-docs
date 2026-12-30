@@ -147,6 +147,21 @@ ICONS = {
     "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
 }
 
+ICONS.update({
+    "home": '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+    "paw": '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="18.5" cy="10.500" r="2"/><path d="M8 18c0-3 2-5.5 4.2-5.500S16.500 15 16.500 18s-2.500 1.500-4.300 1.500S8 21 8 18z"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "doc": '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+    "refund": '<path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/>',
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+})
+
+def mini(n):
+    return f'<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg>'
+
 def icon(n):
     return f'<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg></span>'
 
@@ -165,15 +180,15 @@ STEPS = '''<section class="tint"><div class="wrap"><h2>How booking works</h2><di
 </div></div></section>'''
 
 def page(file, title, desc, main, lead=True, noindex=False, body=""):
-    links = "".join(f'<li><a href="/{s}-safari.html">{n} safari</a></li>' for s, n, *_ in PARKS)
+    links = "".join(f'<li><a href="/{s}-safari.html">{mini("paw")}{n} safari</a></li>' for s, n, *_ in PARKS)
     tags = ""
     if C["gtm_id"]:
         tags += f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)}})(window,document,'script','dataLayer','{C['gtm_id']}');</script>"
     if C["google_ads_id"]:
         tags += f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["google_ads_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{C["google_ads_id"]}")</script>'
     site = json.dumps({"ads": C["google_ads_id"], "lead": C["ads_lead_label"], "call": C["ads_call_label"], "wa": C["ads_whatsapp_label"]})
-    bar = f'<div class="bar"><a class="btn alt" href="{TEL}">Call</a><a class="btn alt" href="{WA}">WhatsApp</a><a class="btn" href="#enquire">Enquire Now</a></div>'
-    cta = '<a class="btn tab" href="#enquire">Enquire Now</a>' + bar if lead else ""
+    call = f'<a class="fab" href="{TEL}" aria-label="Call {C["phone"]}">{mini("phone")}</a>'
+    cta = ('<a class="btn tab" href="#enquire">Enquire Now</a>' if lead else "") + call
     robots = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{C["domain"]}/{"" if file == "index.html" else file}">'
     (OUT / file).write_text(f'''<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -185,10 +200,11 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <a class="btn" href="{TEL}">Call {C["phone"]}</a></div></header>
 <main>{main}</main>
 <footer><div class="wrap"><div class="grid">
-<div><strong>{B}</strong><p>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
+<div><span class="flogo"><img src="/img/logo.png" alt="" width="{LOGO_W}" height="{LOGO_H}"></span><strong>{B}</strong><ul>
+<li>{mini("pin")}{C["address"]}</li><li><a href="{TEL}">{mini("phone")}{C["phone"]}</a></li><li><a href="mailto:{C["email"]}">{mini("mail")}{C["email"]}</a></li><li>{mini("clock")}{C["hours"]}</li></ul></div>
 <div><strong>Safari parks</strong><ul>{links}</ul></div>
-<div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li>{'<li><a href="/credits.html">Photo credits</a></li>' if PHOTOS else ''}</ul></div>
-</div><p>&copy; {B}</p></div></footer>
+<div><strong>Company</strong><ul><li><a href="/">{mini("home")}Home</a></li><li><a href="/about.html">{mini("info")}About us</a></li><li><a href="/contact.html">{mini("mail")}Contact</a></li><li><a href="/privacy.html">{mini("lock")}Privacy Policy</a></li><li><a href="/terms.html">{mini("doc")}Terms</a></li><li><a href="/refunds.html">{mini("refund")}Cancellation &amp; Refunds</a></li>{f'<li><a href="/credits.html">{mini("camera")}Photo credits</a></li>' if PHOTOS else ''}</ul></div>
+</div><p class="legal">&copy; {B} &middot; Designed by <a href="https://digitalprayas.co/" target="_blank" rel="noopener">Digital Prayas</a></p></div></footer>
 {cta}<script>window.SITE={site}</script><script src="/site.js"></script><script src="/slider.js"></script>
 </body></html>''')
 
@@ -214,8 +230,21 @@ def build():
              + f'<section><div class="wrap prose"><h2>{full}: plan your visit</h2><table>{rows}</table>'
              f'<p class="small">Gates, closures and seasons are set by the Forest Department and can change. We confirm them for your date. Official portal: {portal}.</p></div></section>'
              + STEPS + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
-    page("about.html", f"About | {B}", f"Who runs {B} and what we do.", prose("About us",
-         f"<p>{B} is a private aggregator that helps travellers plan jungle safaris and arrange permits, stays and transport.</p><p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>"), lead=False)
+    why = "".join(f'<li>{icon(i)}<div><h3>{h}</h3><p>{t}</p></div></li>' for i, h, t in [
+        ("compass", "Gate and date guidance", "We help you choose a park, gate and slot that fit your travel plan, subject to availability."),
+        ("receipt", "Itemised quotes", "Government charges and our service charge are listed separately before you pay."),
+        ("bed", "One place for your trip", "Ask for a stay and transport along with your safari permit."),
+        ("shield", "Straight answers", "We tell you when a gate is full or closed, and we never promise a sighting.")])
+    parks = "".join(f'<div class="card"><div class="in"><h3>{n}</h3><p class="small">{state}</p><p>{text}</p><a href="/{slug}-safari.html">{n} safari details</a></div></div>' for slug, n, full, state, text, _ in PARKS)
+    page("about.html", f"About | {B}", f"Who runs {B}, what we do and why travellers can book through us.",
+         prose("About us", f"<p>{B} is a private safari booking and travel assistance service based at {C['address']}. We help travellers plan jungle safaris in Maharashtra and Madhya Pradesh and arrange permits, stays and transport.</p>"
+               f"<h2>What we do</h2><p>Safari planning can mean comparing several parks, two state booking systems, different gates and different weekly closures. You tell us your dates and group size, and we come back with the options and an itemised quote.</p>"
+               f"<ul><li>Safari permit booking assistance</li><li>Help choosing parks, gates and timings</li><li>Stay near the park, on request</li><li>Pick-up, drop and local transport, on request</li></ul>"
+               f"<p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>")
+         + f'<section class="tint"><div class="wrap split"><div><h2>Why us</h2><ul class="why">{why}</ul><a class="btn" href="/contact.html">Plan my safari</a></div>'
+           f'<img src="/img/bandhavgarh.jpg" alt="{PHOTOS["bandhavgarh"]["alt"]}" loading="lazy" width="960" height="640"></div></section>'
+         + f'<section><div class="wrap"><h2>Parks we cover</h2><div class="grid">{parks}</div></div></section>'
+         + STEPS, lead=False)
     page("contact.html", f"Contact | {B}", f"Contact {B}.",
          hero("Talk to us", f'Call <a style="color:#fff" href="{TEL}">{C["phone"]}</a> or email {C["email"]}. {C["hours"]}. {C["address"]}.'))
     page("thank-you.html", f"Thank you | {B}", "Enquiry received.", prose("Thank you, we have your enquiry",

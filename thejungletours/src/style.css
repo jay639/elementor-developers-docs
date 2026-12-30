@@ -56,16 +56,17 @@ footer a{color:#fff}
 footer .grid{margin:0 0 20px}
 footer ul{list-style:none}
 .tab{position:fixed;right:0;top:55%;writing-mode:vertical-rl;border-radius:8px 0 0 8px;padding:18px 11px;z-index:15}
-.bar{display:none}
+.fab{display:none}
+
 @media(max-width:820px){
  nav,header .btn,.tab{display:none}
  .hero .wrap{grid-template-columns:1fr;padding-top:18px;gap:16px}
  .hero .ticks,.hero .wrap>div>.btn{display:none}
  .hero p{font-size:16px}
  .note{font-size:12px;line-height:1.4}
- .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px;border-top:1px solid var(--line);z-index:30}
- .bar .btn{padding:13px 4px;font-size:15px}
- body{padding-bottom:64px}
+ .fab{display:flex;position:fixed;right:16px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--o);color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px #0006}
+ .fab .fi{width:28px;height:28px;margin:0}
+ footer{padding-bottom:90px}
 }
 .art.photo{height:200px;object-fit:cover}
 .hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -122,3 +123,17 @@ header .wrap{min-height:76px}
  .bookbar .ticks{display:block}
  .track figure{flex-basis:82%}
 }
+.fi{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:8px;flex:none}
+footer li{margin:5px 0}
+footer strong{display:block;font-size:15px;margin-bottom:8px}
+.flogo{display:inline-block;background:#fff;border-radius:10px;padding:6px 12px;margin-bottom:10px;line-height:0}
+.flogo img{height:64px;width:auto}
+.legal{border-top:1px solid #ffffff2b;padding-top:16px;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split>img{width:100%;height:100%;max-height:560px;object-fit:cover;border-radius:14px}
+.why{list-style:none;margin:6px 0 20px}
+.why li{display:flex;gap:14px;margin:16px 0;align-items:flex-start}
+.why .ico{flex:none;background:#fff}
+@media(min-width:821px){.bookbar .ticks{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:clamp(10.5px,1.2vw,15px);white-space:nowrap}.bookbar .ticks li{margin:0;padding-left:18px}}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:20px}.split>img{height:auto}}
+@media(min-width:821px) and (max-width:960px){header .wrap{gap:10px}nav a{margin-right:8px;font-size:14px}header .btn{padding:12px}}
