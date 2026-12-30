@@ -1,10 +1,10 @@
 {
   "brand": "The Jungle Tours",
   "domain": "https://thejungletours.com",
-  "legal_name": "[YOUR REGISTERED BUSINESS NAME]",
-  "address": "[YOUR BUSINESS ADDRESS]",
-  "phone": "+91 00000 00000",
-  "whatsapp": "910000000000",
+  "legal_name": "The Jungle Tours",
+  "address": "Sahvarshree Nagar, Nagpur - 440034",
+  "phone": "+91 98813 80689",
+  "whatsapp": "919881380689",
   "email": "info@thejungletours.com",
   "hours": "9:00 AM - 8:00 PM IST, all days",
   "gtm_id": "",
@@ -12,5 +12,5 @@
   "ads_lead_label": "",
   "ads_call_label": "",
   "ads_whatsapp_label": "",
-  "policy_date": "[DATE OF PUBLICATION]"
+  "policy_date": "30 December 2026"
 }

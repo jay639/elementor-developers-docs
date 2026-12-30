@@ -88,7 +88,6 @@ def form(park=""):
 <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <label class="consent small"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by call, WhatsApp or email about this enquiry, as described in the <a href="/privacy.html">Privacy Policy</a>.</span></label>
 <button class="btn" type="submit">Get my safari quote</button>
-<p class="small">No payment now. Private service, not a government website. Permits are subject to Forest Department availability.</p>
 </form>'''
 
 def hero(h1, sub, park="", photo="hero"):
@@ -186,7 +185,7 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <a class="btn" href="{TEL}">Call {C["phone"]}</a></div></header>
 <main>{main}</main>
 <footer><div class="wrap"><div class="grid">
-<div><strong>{B}</strong><p>Operated by {C["legal_name"]}<br>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
+<div><strong>{B}</strong><p>{C["address"]}<br><a href="{TEL}">{C["phone"]}</a><br><a href="mailto:{C["email"]}">{C["email"]}</a><br>{C["hours"]}</p></div>
 <div><strong>Safari parks</strong><ul>{links}</ul></div>
 <div><strong>Company</strong><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Cancellation &amp; Refunds</a></li>{'<li><a href="/credits.html">Photo credits</a></li>' if PHOTOS else ''}</ul></div>
 </div><p>&copy; {B}</p></div></footer>
@@ -216,7 +215,7 @@ def build():
              f'<p class="small">Gates, closures and seasons are set by the Forest Department and can change. We confirm them for your date. Official portal: {portal}.</p></div></section>'
              + STEPS + f'<section><div class="wrap prose"><h2>{n} safari questions</h2>{faq(FAQ)}<p><a class="btn" href="#enquire">Check {n} availability</a></p></div></section>')
     page("about.html", f"About | {B}", f"Who runs {B} and what we do.", prose("About us",
-         f"<p>{B} is operated by {C['legal_name']}. We are a private aggregator that helps travellers plan jungle safaris and arrange permits, stays and transport.</p><p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>"), lead=False)
+         f"<p>{B} is a private aggregator that helps travellers plan jungle safaris and arrange permits, stays and transport.</p><p>{DISCLOSURE} Permits are issued by the respective Forest Departments under their own rules.</p>"), lead=False)
     page("contact.html", f"Contact | {B}", f"Contact {B}.",
          hero("Talk to us", f'Call <a style="color:#fff" href="{TEL}">{C["phone"]}</a> or email {C["email"]}. {C["hours"]}. {C["address"]}.'))
     page("thank-you.html", f"Thank you | {B}", "Enquiry received.", prose("Thank you, we have your enquiry",
@@ -229,7 +228,7 @@ def build():
 <h2>Cookies and Google Ads</h2><p>We may use Google Ads and Google Analytics tags, which set cookies. You can control ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> and block cookies in your browser.</p>
 <h2>Retention and your choices</h2><p>We keep data only as long as needed for the purposes above or as law requires. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:{C['email']}">{C['email']}</a>. The same address handles complaints.</p>"""), lead=False)
     page("terms.html", f"Terms | {B}", "Terms of service.", prose("Terms of Service", d + f"""
-<p>{C['legal_name']} provides private booking assistance under the name {B}.</p><h2>Who we are</h2><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
+<p>{B} provides private booking assistance.</p><h2>Who we are</h2><p>{DISCLOSURE} Official permit portals: {" · ".join(PORTALS)}. Park names are used only to describe the destinations.</p><h2>Enquiries and bookings</h2><p>An enquiry is not a booking. A booking is confirmed only after you accept our quote, pay, and receive the permit details.</p>
 <h2>Prices</h2><p>Each quote lists government charges and our service charge before you pay. Changes in government fees before the permit is issued are passed on only with your approval.</p>
 <h2>Forest rules</h2><p>Permits, gates, vehicles, guides, timings and closures are controlled by the Forest Department. Travellers must give accurate details, carry the original ID used for booking and follow park rules. Sightings are not guaranteed.</p>
 <h2>Disruption</h2><p>If the authorities cancel or restrict a safari, we will pass on any refund or alternative they offer, as set out in our Cancellation and Refund Policy.</p>"""), lead=False)
