@@ -86,7 +86,7 @@ def form(park=""):
 <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
 <div><label for="phone">Mobile / WhatsApp number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" pattern="\\+?[0-9 \\(\\)\\-]{{10,18}}"></div>
 <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-<label class="consent small"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by call, WhatsApp or email about this enquiry, as described in the <a href="/privacy.html">Privacy Policy</a>.</span></label>
+<label class="consent small"><input type="checkbox" name="taxi_resort" value="yes"><span>Also interested in booking a taxi and resort</span></label>
 <button class="btn" type="submit">Get my safari quote</button>
 </form>'''
 

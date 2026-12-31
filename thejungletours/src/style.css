@@ -142,3 +142,8 @@ footer strong{display:block;font-size:15px;margin-bottom:8px}
 .services .card{color:var(--ink)}
 .services .dist{font-size:13px;color:var(--mut);font-weight:600}
 .services .btn{margin-top:20px}
+.bookbar .ticks{padding-bottom:30px}
+.services .wrap>p{text-align:center}
+.legal{text-align:center}
+@media(max-width:820px){.bookbar .ticks{padding-bottom:22px}}
+@media(max-width:820px){.bookbar .consent{order:0}}

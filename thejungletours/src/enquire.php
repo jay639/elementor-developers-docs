@@ -5,11 +5,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: index.html'); exi
 function f($k) { $v = $_POST[$k] ?? ''; return is_string($v) ? trim(preg_replace('/[\r\n\t]+/', ' ', substr($v, 0, 300))) : ''; }
 if (f('website') !== '') { header('Location: thank-you.html'); exit; } // spam trap: no conversion
 $name = f('name'); $phone = f('phone');
-if ($name === '' || !preg_match('/^\+?[0-9 ()-]{10,18}$/', $phone) || f('consent') === '') {
+if ($name === '' || !preg_match('/^\+?[0-9 ()-]{10,18}$/', $phone)) {
   http_response_code(422);
-  exit('Please go back and enter your name, a valid phone number and tick the consent box.');
+  exit('Please go back and enter your name and a valid phone number.');
 }
-$keys = ['name','phone','email','park','date','people','page','gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+$keys = ['name','phone','email','park','date','people','taxi_resort','page','gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
 $row = [date('c')]; $body = '';
 foreach ($keys as $k) {
   $v = f($k);
