@@ -227,7 +227,7 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">{robots}<link rel="stylesheet" href="/style.css">{tags}</head>
 <body{body}>
-<div class="note">{DISCLOSURE}</div>
+<div class="note">{B} is a private safari booking and travel assistance service. We are <strong>not a government website</strong>.</div>
 <header><div class="wrap"><a class="logo" href="/"><img src="/img/logo.png" alt="{B}" width="{LOGO_W}" height="{LOGO_H}"></a>
 <nav><a href="/#parks">Safari parks</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
 <a class="btn" href="{TEL}">Call {C["phone"]}</a>
