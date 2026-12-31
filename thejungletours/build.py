@@ -151,7 +151,7 @@ def services(park=None):
     stay = f"We book resorts near {park}" if park else "We book resorts near all six parks"
     trip = f"Taxi service from Nagpur to {park}" if park else "Taxi service from Nagpur to all national parks"
     dist = "" if park else "<p class=\"dist\">Tadoba &middot; Pench &middot; Kanha &middot; Bandhavgarh &middot; Nagzira &middot; Karhandla</p>"
-    return (f'<section class="services"><div class="wrap"><h2>Safari, resort and taxi in one booking</h2><div class="grid">'
+    return (f'<section class="services"><div class="wrap"><h2>Stay and travel, sorted from Nagpur</h2><div class="grid">'
             f'<div class="card"><div class="in">{icon("bed")}<h3>Resort booking</h3><p>{stay}. Tell us your budget and dates, and we share the options.</p></div></div>'
             f'<div class="card"><div class="in">{icon("car")}<h3>{trip}</h3><p>Travel from Nagpur to the park and back with our taxi service. Ask for your fare with your safari quote.</p>{dist}</div></div>'
             f'</div><p><a class="btn" href="#enquire">Get safari + resort + taxi quote</a></p></div></section>')
