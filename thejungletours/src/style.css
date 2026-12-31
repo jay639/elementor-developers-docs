@@ -157,5 +157,5 @@ footer strong{display:block;font-size:15px;margin-bottom:8px}
  .menu summary span:before{position:absolute;top:-7px}.menu summary span:after{position:absolute;top:7px}
  .menu>div{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0003;max-height:70vh;overflow:auto;padding:6px 0}
  .menu>div a{display:block;padding:11px 20px;color:var(--ink);text-decoration:none;font-weight:600}
- .menu>div a.sub{padding-left:36px;font-weight:400}
+ .menu>div a.sub{padding:4px 20px 4px 36px;font-weight:400;font-size:15px;line-height:1.5}
 }
