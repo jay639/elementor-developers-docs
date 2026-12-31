@@ -95,8 +95,6 @@ def hero(h1, sub, park="", photo="hero"):
         cls, back = "hero has-photo", f'<img class="bg" src="/img/{photo}.jpg" alt="" fetchpriority="high">'
     else:
         cls, back = "hero", HEROART
-    if "label" in PHOTOS.get(photo, {}):
-        back += f'<small class="rep">{PHOTOS[photo]["label"]}</small>'
     return f'''<div class="{cls}">{back}<div class="wrap"><div><h1>{h1}</h1><p>{sub}</p>
 <ul class="ticks"><li>Help choosing the park, gate and date</li><li>Permit booking assistance, subject to availability</li>
 <li>Resort booking and taxi from Nagpur</li></ul>
@@ -105,8 +103,7 @@ def hero(h1, sub, park="", photo="hero"):
 def picture(key, i, alt):
     if key not in PHOTOS:
         return art(i)
-    tag = f'<small class="rep">{PHOTOS[key]["label"]}</small>' if "label" in PHOTOS[key] else ""
-    return tag + f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
+    return f'<img class="art photo" src="/img/{key}.jpg" alt="{html.escape(PHOTOS[key].get("alt", alt))}" loading="lazy" width="800" height="500">'
 
 def home_hero():
     return f'''<div class="banner"><img src="/img/home.jpg" alt="{PHOTOS["home"]["alt"]}" fetchpriority="high" width="1672" height="941">
@@ -115,7 +112,7 @@ def home_hero():
 
 def slider():
     keys = ["card-bandhavgarh", "peacock", "elephant", "chital", "card-pench", "kangaroo", "card-kanha", "card-karhandla", "card-nagzira"]
-    slides = "".join(f'<figure><img src="/img/{k}.jpg" alt="{PHOTOS[k]["alt"]}" loading="lazy" width="800" height="533"><figcaption>{PHOTOS[k]["label"]}</figcaption></figure>' for k in keys)
+    slides = "".join(f'<figure><img src="/img/{k}.jpg" alt="{PHOTOS[k]["alt"]}" loading="lazy" width="800" height="533"></figure>' for k in keys)
     return ('<section class="tint"><div class="wrap"><h2>Wildlife moments</h2><p class="small">A look at wildlife from India and beyond. Not all of these animals live in the parks we serve.</p>'
             f'<div class="slider"><div class="track" tabindex="0">{slides}</div><button type="button" class="prev" aria-label="Previous photo">&#8249;</button>'
             '<button type="button" class="next" aria-label="Next photo">&#8250;</button></div></div></section>')
@@ -233,7 +230,8 @@ def page(file, title, desc, main, lead=True, noindex=False, body=""):
 <div class="note">{DISCLOSURE}</div>
 <header><div class="wrap"><a class="logo" href="/"><img src="/img/logo.png" alt="{B}" width="{LOGO_W}" height="{LOGO_H}"></a>
 <nav><a href="/#parks">Safari parks</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
-<a class="btn" href="{TEL}">Call {C["phone"]}</a></div></header>
+<a class="btn" href="{TEL}">Call {C["phone"]}</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><div onclick="this.parentNode.open=false"><a href="/">Home</a><a href="/#parks">Safari parks</a>{"".join(f'<a class="sub" href="/{s}-safari.html">{n} safari</a>' for s, n, *_ in PARKS)}<a href="/about.html">About us</a><a href="/contact.html">Contact</a></div></details></div></header>
 <main>{main}</main>
 <footer><div class="wrap"><div class="grid">
 <div><span class="flogo"><img src="/img/logo.png" alt="" width="{LOGO_W}" height="{LOGO_H}"></span><strong>{B}</strong><ul>
@@ -251,7 +249,7 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
     for f in ("style.css", "site.js", "slider.js"):
         shutil.copy(R / "src" / f, OUT / f)
-    (OUT / "enquire.php").write_text((R / "src/enquire.php").read_text().replace("__EMAIL__", C["email"]).replace("__DOMAIN__", C["domain"]))
+    (OUT / "enquire.php").write_text((R / "src/enquire.php").read_text().replace("__EMAIL__", C.get("lead_email") or C["email"]).replace("__DOMAIN__", C["domain"]))
     page("index.html", f"Jungle Safari Booking Assistance: Tadoba, Pench, Kanha | {B}",
          "Private jungle safari booking assistance with resort booking and taxi from Nagpur to Tadoba, Pench, Kanha, Bandhavgarh, Nagzira and Karhandla.",
          home_hero()

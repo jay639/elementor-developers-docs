@@ -7,7 +7,8 @@ Static pages plus one PHP form handler. Works on ordinary PHP hosting.
 2. `python3 build.py --release` (stops if placeholders remain).
 3. Upload the contents of `dist/` to the site's web root (`public_html`). Turn on HTTPS.
 4. Create the mailbox in `config.json`, add SPF/DKIM, and send a test enquiry.
-   A CSV copy is saved as `jungle-leads.csv` one level above the web root.
+   Each enquiry is also saved to `jungle-leads.csv` on the server, outside `public_html`. Change the
+   receiving address with `lead_email` in `config.json`, or `$to` in `enquire.php` on the server.
 
 ## Google Ads
 - Conversions: enquiry (primary), WhatsApp click, call click. Put the ID and labels in `config.json`.
