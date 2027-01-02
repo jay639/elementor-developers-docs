@@ -93,57 +93,101 @@
   "label": "Barasingha"
  },
  "card-nagzira": {
-  "title": "Gaur bull, Satpura TR, 16th Feb 2016, AJT Johnsingh. P1010342.jpg",
-  "author": "A. J. T. Johnsingh",
-  "lic": "CC BY-SA 4.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Gaur_bull,_Satpura_TR,_16th_Feb_2016,_AJT_Johnsingh._P1010342.jpg",
-  "alt": "Gaur",
-  "label": "Gaur"
+  "own": true,
+  "alt": "Tiger walking on a forest slope"
  },
  "card-karhandla": {
-  "title": "077 Sloth bear in Ranthambore National Park Photo by Giles Laurent.jpg",
-  "author": "Giles Laurent (gileslaurent.com)",
-  "lic": "CC BY-SA 4.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:077_Sloth_bear_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg",
-  "alt": "Sloth bear",
-  "label": "Sloth bear"
+  "own": true,
+  "alt": "Tiger among green bushes"
  },
- "peacock": {
-  "title": "004 Indian peafowl.jpg",
-  "author": "Drsssuresh1961",
-  "lic": "CC0 1.0",
-  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:004_Indian_peafowl.jpg",
-  "alt": "Peafowl",
-  "label": "Peafowl"
+ "wild-01": {
+  "own": true,
+  "alt": "Tiger crossing a forest track in front of safari jeeps",
+  "w": 901,
+  "h": 600
  },
- "elephant": {
-  "title": "Tusker roaming in the Forest.jpg",
-  "author": "Dasdhritiman",
-  "lic": "CC BY-SA 4.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Tusker_roaming_in_the_Forest.jpg",
-  "alt": "Elephant",
-  "label": "Elephant"
+ "wild-02": {
+  "own": true,
+  "alt": "Tiger resting in grass",
+  "w": 600,
+  "h": 600
  },
- "chital": {
-  "title": "A herd of Spotted deers (Axis axis) grazing grass.jpg",
-  "author": "Pixel009",
-  "lic": "CC0 1.0",
-  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:A_herd_of_Spotted_deers_(Axis_axis)_grazing_grass.jpg",
-  "alt": "Spotted deer",
-  "label": "Spotted deer"
+ "wild-03": {
+  "own": true,
+  "alt": "Spotted deer stag",
+  "w": 901,
+  "h": 600
  },
- "kangaroo": {
-  "title": "Eastern Grey Kangaroo Feeding edited.jpg",
-  "author": "Toby Hudson (original), Durova (edit)",
-  "lic": "CC BY-SA 3.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_Kangaroo_Feeding_edited.jpg",
-  "alt": "Kangaroo",
-  "label": "Kangaroo"
+ "wild-04": {
+  "own": true,
+  "alt": "Tiger leaping through grass",
+  "w": 901,
+  "h": 600
+ },
+ "wild-05": {
+  "own": true,
+  "alt": "Gaur in tall grass",
+  "w": 897,
+  "h": 600
+ },
+ "wild-06": {
+  "own": true,
+  "alt": "Tiger cooling off in water",
+  "w": 898,
+  "h": 600
+ },
+ "wild-07": {
+  "own": true,
+  "alt": "Fish eagle with its catch",
+  "w": 600,
+  "h": 600
+ },
+ "wild-08": {
+  "own": true,
+  "alt": "Tiger walking on a forest slope",
+  "w": 663,
+  "h": 600
+ },
+ "wild-09": {
+  "own": true,
+  "alt": "Sambar deer running through water",
+  "w": 901,
+  "h": 600
+ },
+ "wild-10": {
+  "own": true,
+  "alt": "Fish owl on a branch",
+  "w": 480,
+  "h": 600
+ },
+ "wild-11": {
+  "own": true,
+  "alt": "Tiger in green grass",
+  "w": 901,
+  "h": 600
+ },
+ "wild-12": {
+  "own": true,
+  "alt": "Tiger walking past safari jeeps",
+  "w": 600,
+  "h": 600
+ },
+ "wild-13": {
+  "own": true,
+  "alt": "Gaur in a meadow",
+  "w": 901,
+  "h": 600
+ },
+ "wild-14": {
+  "own": true,
+  "alt": "Tiger among green bushes",
+  "w": 573,
+  "h": 600
+ },
+ "wild-15": {
+  "own": true,
+  "alt": "Tiger resting",
+  "w": 475,
+  "h": 600
  }
 }

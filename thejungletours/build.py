@@ -111,9 +111,8 @@ def home_hero():
 <div class="wrap bookbar">{form()}<ul class="ticks"><li>Help choosing gate and date</li><li>Permit assistance, subject to availability</li><li>Resort booking and taxi from Nagpur</li></ul></div>'''
 
 def slider():
-    keys = ["card-bandhavgarh", "peacock", "elephant", "chital", "card-pench", "kangaroo", "card-kanha", "card-karhandla", "card-nagzira"]
-    slides = "".join(f'<figure><img src="/img/{k}.jpg" alt="{PHOTOS[k]["alt"]}" loading="lazy" width="800" height="533"></figure>' for k in keys)
-    return ('<section class="tint"><div class="wrap"><h2>Wildlife moments</h2><p class="small">A look at wildlife from India and beyond. Not all of these animals live in the parks we serve.</p>'
+    slides = "".join(f'<figure><img src="/img/{k}.jpg" alt="{p["alt"]}" loading="lazy" width="{p["w"]}" height="{p["h"]}"></figure>' for k, p in sorted(PHOTOS.items()) if k.startswith("wild-"))
+    return ('<section class="tint"><div class="wrap"><h2>Wildlife moments</h2>'
             f'<div class="slider"><div class="track" tabindex="0">{slides}</div><button type="button" class="prev" aria-label="Previous photo">&#8249;</button>'
             '<button type="button" class="next" aria-label="Next photo">&#8250;</button></div></div></section>')
 

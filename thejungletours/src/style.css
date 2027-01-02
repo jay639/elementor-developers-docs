@@ -103,9 +103,8 @@ header .wrap{min-height:76px}
 .slider{position:relative;margin-top:18px}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track figure{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start;position:relative;border-radius:12px;overflow:hidden}
-.track img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 8px;color:#fff;font-weight:700;background:linear-gradient(transparent,#000b)}
+.track figure{flex:0 0 auto;scroll-snap-align:start;border-radius:12px;overflow:hidden}
+.track img{height:320px;width:auto;max-width:none}
 .slider button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fffe;color:var(--g);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0004}
 .slider .prev{left:8px}.slider .next{right:8px}
 @media(max-width:1100px){.bookbar form{grid-template-columns:1fr 1fr}.bookbar form .btn{width:100%}}
@@ -121,7 +120,7 @@ header .wrap{min-height:76px}
  .bookbar{margin-top:-20px}
  .bookbar form{grid-template-columns:1fr}
  .bookbar .ticks{display:block}
- .track figure{flex-basis:82%}
+ .track img{height:auto;width:auto;max-width:84vw;max-height:340px}
 }
 .fi{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:8px;flex:none}
 footer li{margin:5px 0}
